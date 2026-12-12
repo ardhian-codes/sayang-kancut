@@ -1,6 +1,6 @@
 # KANCUT — A Little Year to Remember
 
-Isi folder: `index.html` (semua CSS/JS), `firebase-rules.json`, `foto1.jpg`–`foto5.jpg` (Beila, Natt, Paul, Ashter, Kian), `lagu1.mp3`.
+Isi folder: `index.html` (semua CSS/JS + foto + lagu, ±3,8 MB), `firebase-rules.json`, `readme.md`.
 
 ## 1. Konfigurasi Firebase
 1. Firebase Console → **Authentication → Sign-in method**: aktifkan *Email/Password*. Lima akun (`beila@`, `natt@`, `paul@`, `ashter@`, `kian@kancut.id`) sudah ada; jangan ada registrasi publik (website memang tidak punya).
@@ -10,13 +10,15 @@ Isi folder: `index.html` (semua CSS/JS), `firebase-rules.json`, `foto1.jpg`–`f
 5. **PENTING — login pertama sebagai Kian** (`kian@kancut.id`): website otomatis mengisi data awal (jadwal, surat Christmas & New Year, hadiah, pengaturan). Sebelum ini, anggota lain akan melihat surat tetap terkunci (aman).
 
 ## 2. Foto & lagu
-Taruh `foto1.jpg`…`foto5.jpg` dan `lagu1.mp3` satu folder dengan `index.html`. Musik tidak autoplay; gunakan tombol Play/Pause dan slider volume. Musik berlanjut saat pindah halaman (website satu halaman).
+Tidak perlu folder assets. `foto1.jpg`–`foto5.jpg` (diperkecil) dan `lagu1.mp3` (di-encode ulang 56 kbps mono, ±2,5 MB) sudah **tertanam di dalam `index.html`** (blok `window.A` di baris paling bawah). Cukup upload satu file ini. Musik tidak autoplay, ada Play/Pause + volume, dan lanjut saat pindah halaman.
 
 ## 3. Deploy
 Firebase Hosting (`firebase init hosting`, public dir = folder ini, `firebase deploy`), Netlify (drag & drop folder), atau GitHub Pages. Pakai HTTPS. Modul JS tidak jalan dari `file://` — uji lewat hosting atau `python3 -m http.server`.
 
-## 4. Mengubah isi
-Owner's Corner (hanya Kian): overview, Letters for Aa (baca, balas, tandai dibaca, hapus), edit surat & hadiah Christmas/New Year (`{nick}` = panggilan, `{close}` = penutup), jadwal (WIB), pengaturan situs & fitur, daftar member. Kian bisa mengedit/menghapus semua kenangan, wish, dan guestbook dari halamannya.
+## 4. Tampilan Admin vs Anggota
+- **Kian (admin)** otomatis masuk ke *Owner's Desk* (tampilan berbeda, menu samping): Overview + aktivitas, Letters for Aa (baca/balas/tandai dibaca/hapus), editor Christmas dan New Year (surat, hadiah, isi time capsule + preview sebagai tiap anggota + status siapa sudah membuka, bisa dilihat sebelum jadwal), Memory Archive/Wish Jar/Guestbook (edit & hapus semua), Schedule, Website Settings, Members.
+- **Anggota** masuk ke tampilan scrapbook: Cover, Christmas, New Year, Memories, Wish Jar, Guestbook, My Letters.
+- Semua teks panjang (surat, time capsule, hadiah) diedit lewat web di Owner's Desk, tidak perlu menyentuh HTML. Tombol *Reset ke teks bawaan* tersedia.
 
 ## 5. Pengujian
 - Login lima akun; email/password salah → pesan ramah; tanpa login tidak ada konten.
